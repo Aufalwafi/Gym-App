@@ -18,6 +18,7 @@ class WorkoutSession extends Model
         'total_volume_kg',
         'total_sets',
         'total_reps',
+        'xp_earned',
         'status',
         'notes',
     ];
@@ -29,6 +30,7 @@ class WorkoutSession extends Model
         'total_volume_kg' => 'decimal:2',
         'total_sets' => 'integer',
         'total_reps' => 'integer',
+        'xp_earned' => 'integer',
     ];
 
     public function user(): BelongsTo

@@ -150,16 +150,27 @@ class WorkoutSessionController extends Controller
                 }
             }
 
+            $user = Auth::user();
+            $xpResult = $user->awardWorkoutXp($startedAt, $totalSets);
+
             $session->update([
                 'total_sets' => $totalSets,
                 'total_reps' => $totalReps,
                 'total_volume_kg' => $totalVolume,
+                'xp_earned' => $xpResult['xp_earned'],
             ]);
 
             DB::commit();
 
+            $msg = 'Sesi latihan berhasil disimpan! Total volume: ' . number_format($totalVolume, 0) . ' kg (+' . $xpResult['xp_earned'] . ' XP';
+            if ($xpResult['leveled_up']) {
+                $msg .= ', Naik ke Level ' . $xpResult['new_level'] . '!';
+            } else {
+                $msg .= ')';
+            }
+
             return redirect()->route('workouts.show', $session->id)
-                ->with('success', 'Sesi latihan berhasil disimpan! Total volume: ' . number_format($totalVolume, 0) . ' kg.');
+                ->with('success', $msg);
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withInput()->with('error', 'Gagal menyimpan sesi latihan: ' . $e->getMessage());

@@ -38,9 +38,10 @@ class DashboardController extends Controller
             ->whereBetween('started_at', [$startOfWeek, $endOfWeek])
             ->count();
 
-        // 2. BMI and Nutrition Target
+        // 2. BMI, Nutrition Target, and XP / Level Progress
         $bmiData = $user->calculateBmi();
         $tdeeData = $user->calculateTdee();
+        $xpData = $user->xpProgress();
 
         // 3. Recent Workouts
         $recentWorkouts = WorkoutSession::where('user_id', $user->id)
@@ -73,6 +74,7 @@ class DashboardController extends Controller
             'thisWeekCount',
             'bmiData',
             'tdeeData',
+            'xpData',
             'recentWorkouts',
             'quickRoutines',
             'chartLabels',
